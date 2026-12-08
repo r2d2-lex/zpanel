@@ -194,3 +194,12 @@ TEST_DB = 'zpanel_test'
 ```
 shell$> pytest
 ```
+
+### Создание секрета для Kubernetes:
+```
+kubectl create secret docker-registry docker-config-secret \
+  --docker-server=gitlab-address:5050 \
+  --docker-username=user \
+  --docker-password=pass \
+  --dry-run=client -o yaml
+```
