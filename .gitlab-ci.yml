@@ -38,11 +38,12 @@ deploy_kubernetes:
     - install -m 600 "$KUBE_CONFIG" ~/.kube/config
   script:
     - pwd
-    - kubectl apply -f app/kuber/configmap.yml
-    - kubectl apply -f app/kuber/secrets.yml
-    - kubectl apply -f app/kuber/deployment.yml
-    - kubectl apply -f app/kuber/service.yml
-    - kubectl apply -f app/kuber/ingress.yml
+    - ls -l
+    - kubectl apply -f ./app/kuber/configmap.yml
+    - kubectl apply -f ./app/kuber/secrets.yml
+    - kubectl apply -f ./app/kuber/deployment.yml
+    - kubectl apply -f ./app/kuber/service.yml
+    - kubectl apply -f ./app/kuber/ingress.yml
     - rm ~/.kube/config
 
 build_docker_image:
