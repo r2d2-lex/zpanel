@@ -39,11 +39,11 @@ deploy_kubernetes:
   script:
     - pwd
     - ls -l
-    - kubectl apply -f ./app/kuber/configmap.yml
-    - kubectl apply -f ./app/kuber/secrets.yml
-    - kubectl apply -f ./app/kuber/deployment.yml
-    - kubectl apply -f ./app/kuber/service.yml
-    - kubectl apply -f ./app/kuber/ingress.yml
+    - kubectl apply -f kuber/configmap.yml
+    - kubectl apply -f kuber/secrets.yml
+    - kubectl apply -f kuber/deployment.yml
+    - kubectl apply -f kuber/service.yml
+    - kubectl apply -f kuber/ingress.yml
     - rm ~/.kube/config
 
 build_docker_image:
