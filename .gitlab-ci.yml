@@ -41,9 +41,6 @@ deploy_kubernetes:
     - kubectl apply -f app/kuber/service.yml
     - kubectl apply -f app/kuber/ingress.yml
     - rm ~/.kube/config
-  rules:
-    - changes:
-        - kuber/**/*
 
 build_docker_image:
   stage: build_docker
