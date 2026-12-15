@@ -10,6 +10,7 @@ stages:
   - release_docker
   - deploy
   - vault_test
+  - deploy_kuber
 
 default:
   tags:
@@ -25,6 +26,24 @@ cache:
       - requirements-dev.txt
   paths:
     - .cache/pip/
+
+deploy_kubernetes:
+  stage: deploy_kuber
+  image: alpine/kubectl:1.37.4
+  when: manual
+  before_script:
+    - install -m 600 "$KUBE_CONFIG" ~/.kube/config
+  script:
+    - pwd
+    - kubectl apply -f app/kuber/configmap.yml
+    - kubectl apply -f app/kuber/secrets.yml
+    - kubectl apply -f app/kuber/deployment.yml
+    - kubectl apply -f app/kuber/service.yml
+    - kubectl apply -f app/kuber/ingress.yml
+    - rm ~/.kube/config
+  rules:
+    - changes:
+        - kuber/**/*
 
 build_docker_image:
   stage: build_docker
