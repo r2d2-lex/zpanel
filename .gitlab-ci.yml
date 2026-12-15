@@ -29,9 +29,12 @@ cache:
 
 deploy_kubernetes:
   stage: deploy_kuber
-  image: alpine/kubectl:1.37.4
+  image:
+    name: alpine/kubectl:1.37.4
+    entrypoint: [""]
   when: manual
   before_script:
+    - mkdir -p "$HOME/.kube"
     - install -m 600 "$KUBE_CONFIG" ~/.kube/config
   script:
     - pwd
