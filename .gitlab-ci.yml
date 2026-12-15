@@ -8,9 +8,9 @@ stages:
   - sonar
   - build_docker
   - release_docker
-  - deploy
-  - vault_test
   - deploy_kuber
+  - deploy_host
+  - vault_test
 
 default:
   tags:
@@ -153,7 +153,7 @@ sonarqube-check:
         - app/**/*
 
 deploy-host:
-  stage: deploy
+  stage: deploy_host
   image: alpine:3.22
   resource_group: zpanel-production
   environment:
