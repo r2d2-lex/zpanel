@@ -197,7 +197,7 @@ shell$> pytest
 
 ### Создание секрета для Kubernetes:
 ```
-kubectl create secret docker-registry docker-config-secret \
+kubectl create secret docker-registry zpanel-docker-config-secret \
   --docker-server=gitlab-address:5050 \
   --docker-username=user \
   --docker-password=pass \
