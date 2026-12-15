@@ -37,8 +37,6 @@ deploy_kubernetes:
     - mkdir -p "$HOME/.kube"
     - install -m 600 "$KUBE_CONFIG" ~/.kube/config
   script:
-    - pwd
-    - ls -l
     - kubectl apply -f kuber/configmap.yml
     - kubectl apply -f kuber/secrets.yml
     - kubectl apply -f kuber/deployment.yml
