@@ -7,8 +7,6 @@ metadata:
     app: zpanel-backend
 spec:
   replicas: 3
-  # Стратегия развёртывания. Recreate — удалит сначала все старые Pod'ы
-  # Есть и более гибкая стратегии, например, RollingUpdate, которая будет обновлять Pod'ы порциями
   strategy:
     type: Recreate
   selector:
@@ -26,5 +24,41 @@ spec:
           ports:
             - name: zpanel-backend
               containerPort: 8000
+          env:
+            - name: APP_API__URL
+              valueFrom:
+                configMapKeyRef:
+                  name: zpanel-config
+                  key: APP_API__URL
+
+            - name: APP_API__USER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: user_name
+
+            - name: APP_API__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: password
+
+            - name: APP_AUTH__LOGIN
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: login
+
+            - name: APP_AUTH__HASH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: hash_password
+
+            - name: APP_DB__DATABASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: database_uri
       imagePullSecrets:
-        - name: docker-config-secret
+        - name: zpanel-docker-config-secret
