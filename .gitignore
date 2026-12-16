@@ -6,3 +6,4 @@ task.txt
 app/static/images/*
 .env.test
 .env
+.gitlab-ci-local*
