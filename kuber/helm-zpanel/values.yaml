@@ -1,0 +1,19 @@
+---
+api:
+  url: "http://linuxtv.chgrp.ru/"
+spec:
+  replicas: 3
+  strategy: Recreate
+image:
+  repository: linuxdev:5050/root/zpanel
+  tag: latest
+service:
+  port: 8000
+  host: zpanel.test
+secrets:
+  database_uri: cG9zdGdyZXNxbCthc3luY3BnOi8venBhbmVsOm1lZ2F6cGFuZWxAMTkyLjE2OC4wLjIzOC96cGFuZWw=
+  hash_password: MDU2ZGYwNDUzZmJjZGRhZWM4YWQ3MTI3Y2YzNGI0ZDQxNTkzYzFhNTA5ZTcxOTBjNzFjOGY0ZGYxNmE1YTBjYw==
+  login: enBhbmVs
+  password: ZGZnY2ZnMTI=
+  test_database_uri: cG9zdGdyZXNxbCthc3luY3BnOi8venBhbmVsOm1lZ2F6cGFuZWxAMTkyLjE2OC4wLjIzOC96cGFuZWxfdGVzdA==
+  user_name: QWRtaW4=

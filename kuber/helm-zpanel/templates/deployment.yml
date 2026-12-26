@@ -1,0 +1,64 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Chart.Name }}
+spec:
+  replicas: {{ .Values.spec.replicas }}
+  strategy:
+    type: {{ .Values.spec.strategy }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}
+    spec:
+      containers:
+        - image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+          name: {{ .Chart.Name }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: {{ .Chart.Name }}
+              containerPort: {{ .Values.service.port }}
+          env:
+            - name: APP_API__URL
+              valueFrom:
+                configMapKeyRef:
+                  name: zpanel-config
+                  key: APP_API__URL
+
+            - name: APP_API__USER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: user_name
+
+            - name: APP_API__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: password
+
+            - name: APP_AUTH__LOGIN
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: login
+
+            - name: APP_AUTH__HASH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: hash_password
+
+            - name: APP_DB__DATABASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: zpanel
+                  key: database_uri
+      imagePullSecrets:
+        - name: zpanel-docker-config-secret
