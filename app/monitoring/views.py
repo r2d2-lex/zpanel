@@ -28,12 +28,13 @@ async def get_monitored_hosts_ids(db: AsyncSession) -> list:
 
 @router.get('/monitoring', response_class=HTMLResponse)
 def monitoring(request: Request):
-    return templates.TemplateResponse('/zpanel/monitoring.html',
-                                      {
-                                          'request': request,
-                                          'page_title': 'Мониторинг',
-                                      }
-                                      )
+    return templates.TemplateResponse(
+        request=request,
+        name='zpanel/monitoring.html',
+        context={
+            'page_title': 'Мониторинг',
+        },
+    )
 
 
 @router.get('/panel/', response_class=HTMLResponse)
@@ -58,22 +59,24 @@ async def ajax_monitoring_panel(request: Request, db: AsyncSession = Depends(get
     if zabbix_monitoring_hosts_problems:
         api_problems = zabbix_monitoring_hosts_problems + api_problems
     logger.info(f'Function PANEL delta time: {time.time() - time_start}')
-    return templates.TemplateResponse(template,
-                                      {
-                                          'request': request,
-                                          'hosts': monitoring_hosts,
-                                          'problems': api_problems,
-                                      }
-                                      )
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={
+            'hosts': monitoring_hosts,
+            'problems': api_problems,
+        },
+    )
 
 
 @router.get('/errors/{host_id}', response_class=HTMLResponse)
 async def ajax_get_host_errors(request: Request, host_id: int):
     host_problems = await get_host_problems(host_id)
     template = 'zpanel/problems.html'
-    return templates.TemplateResponse(template,
-                                      {
-                                          'request': request,
-                                          'problems': host_problems,
-                                      }
-                                      )
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={
+            'problems': host_problems,
+        },
+    )

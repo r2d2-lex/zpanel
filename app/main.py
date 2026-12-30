@@ -4,6 +4,7 @@ import os
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from prometheus_fastapi_instrumentator import Instrumentator
 from fastapi.staticfiles import StaticFiles
 
 from core.config import settings
@@ -21,6 +22,7 @@ from images.views import router as images_router
 from auth.views import router as auth_router
 
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
 app.include_router(auth_router)
 app.include_router(items_router)
 app.include_router(hosts_router)

@@ -39,32 +39,34 @@ async def ajax_settings(request: Request,
         api_problems = zabbix_monitoring_hosts_problems + api_problems
 
     logger.info(f'Function SETTINGS delta time: {time.time() - time_start}. Username: \'{auth_username}\'')
-    return templates.TemplateResponse(template,
-                                      {
-                                          'request': request,
-                                          'hosts': monitoring_hosts,
-                                          'problems': api_problems,
-                                      }
-                                      )
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={
+            'hosts': monitoring_hosts,
+            'problems': api_problems,
+        },
+    )
+
 
 @router.get('/', response_class=HTMLResponse)
 def index(request: Request,
           auth_username: str = Depends(get_auth_user_username),
 ):
-    return templates.TemplateResponse('zpanel/index.html',
-                                      {
-                                          'request': request,
-                                          'page_title': 'Настройка',
-                                          'username': auth_username,
-                                      }
-                                      )
+    return templates.TemplateResponse(
+        request=request,
+        name='zpanel/index.html',
+        context={
+            'page_title': 'Настройка',
+            'username': auth_username,
+        }
+    )
 
 @router.get('/data-items/{host_id}', response_class=HTMLResponse)
 async def ajax_get_host_items(request: Request, host_items=Depends(get_item_by_host_id)):
     template = 'zpanel/items.html'
-    return templates.TemplateResponse(template,
-                                      {
-                                          'request': request,
-                                          'items': host_items,
-                                      }
-                                      )
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={'items': host_items,},
+    )
